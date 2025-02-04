@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Calculator & Live Countdown</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 50px;
+        }
+        input, button {
+            padding: 10px;
+            margin: 10px;
+            font-size: 16px;
+        }
+        #countdown {
+            font-size: 24px;
+            font-weight: bold;
+            color: red;
+        }
+        #currentTime {
+            font-size: 20px;
+            font-weight: bold;
+            color: green;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Work Shift Time Calculator</h2>
+
+    <h3>Current Time: <span id="currentTime">--:--:--</span></h3>
+
+    <label for="inTime">In Time:</label>
+    <input type="time" id="inTime" required>
+
+    <br>
+
+    <label for="outTime">Expected Out Time:</label>
+    <input type="time" id="outTime" readonly>
+
+    <br>
+
+    <button onclick="calculateTime()">Calculate</button>
+
+    <h3>Countdown Timer</h3>
+    <div id="countdown">09:00:00</div>
+
+    <script>
+        let countdownInterval;
+
+        // Function to update the current time every second
+        function updateCurrentTime() {
+            let now = new Date();
+            let hours = now.getHours().toString().padStart(2, '0');
+            let minutes = now.getMinutes().toString().padStart(2, '0');
+            let seconds = now.getSeconds().toString().padStart(2, '0');
+            document.getElementById('currentTime').textContent = `${hours}:${minutes}:${seconds}`;
+        }
+        setInterval(updateCurrentTime, 1000); // Update current time every second
+        updateCurrentTime(); // Run initially
+
+        function calculateTime() {
+            let inTime = document.getElementById('inTime').value;
+            if (!inTime) {
+                alert("Please enter In Time");
+                return;
+            }
+
+            let [hours, minutes] = inTime.split(':').map(Number);
+            let inDate = new Date();
+            inDate.setHours(hours, minutes, 0, 0);
+
+            let outDate = new Date(inDate.getTime() + 9 * 60 * 60 * 1000); // Add 9 hours
+
+            let outHours = outDate.getHours().toString().padStart(2, '0');
+            let outMinutes = outDate.getMinutes().toString().padStart(2, '0');
+
+            document.getElementById('outTime').value = `${outHours}:${outMinutes}`;
+
+            startCountdown(outDate); // Start countdown
+        }
+
+        function startCountdown(targetTime) {
+            clearInterval(countdownInterval); // Reset previous countdown
+
+            countdownInterval = setInterval(() => {
+                let now = new Date();
+                let timeLeft = Math.max(0, Math.floor((targetTime - now) / 1000));
+
+                let hours = Math.floor(timeLeft / 3600);
+                let minutes = Math.floor((timeLeft % 3600) / 60);
+                let seconds = timeLeft % 60;
+
+                document.getElementById('countdown').textContent =
+                    `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+
+                if (timeLeft <= 0) {
+                    clearInterval(countdownInterval);
+                    document.getElementById('countdown').textContent = "Time's up!";
+                }
+            }, 1000);
+        }
+    </script>
+
+</body>
+</html>
