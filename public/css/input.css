@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .btn-primary {
+    @apply bg-airline-blue hover:bg-airline-light-blue text-white font-bold py-2 px-4 rounded transition duration-200;
+  }
+  
+  .btn-secondary {
+    @apply bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded transition duration-200;
+  }
+  
+  .btn-success {
+    @apply bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded transition duration-200;
+  }
+  
+  .btn-danger {
+    @apply bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded transition duration-200;
+  }
+  
+  .card {
+    @apply bg-white rounded-lg shadow-md p-6;
+  }
+  
+  .sidebar-link {
+    @apply flex items-center px-4 py-2 text-gray-700 hover:bg-airline-light-blue hover:text-white transition duration-200;
+  }
+  
+  .sidebar-link.active {
+    @apply bg-airline-blue text-white;
+  }
+  
+  .form-input {
+    @apply w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-airline-light-blue;
+  }
+  
+  .chatbot-widget {
+    @apply fixed bottom-4 right-4 z-50;
+  }
+  
+  .chatbot-button {
+    @apply bg-airline-blue hover:bg-airline-light-blue text-white rounded-full p-4 shadow-lg transition duration-200;
+  }
+}

@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Booking - AeroAssist</title>
+    <link href="/css/output.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <div class="bg-blue-600 rounded-full p-2 mr-3">
+                            <i class="fas fa-plane text-white"></i>
+                        </div>
+                        <div>
+                            <h1 class="text-xl font-bold text-gray-800">AeroAssist</h1>
+                            <p class="text-xs text-gray-600">AI-Powered Support</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="/passenger/home" class="nav-link">
+                        <i class="fas fa-home mr-2"></i>Home
+                    </a>
+                    <a href="/passenger/flight-status" class="nav-link">
+                        <i class="fas fa-plane mr-2"></i>Flight Status
+                    </a>
+                    <a href="/passenger/manage-booking" class="nav-link active">
+                        <i class="fas fa-ticket-alt mr-2"></i>Manage Booking
+                    </a>
+                    <a href="/passenger/rebooking-refunds" class="nav-link">
+                        <i class="fas fa-exchange-alt mr-2"></i>Rebooking & Refunds
+                    </a>
+                    <a href="/passenger/baggage-help" class="nav-link">
+                        <i class="fas fa-suitcase mr-2"></i>Baggage Help
+                    </a>
+                    <a href="/passenger/travel-policies" class="nav-link">
+                        <i class="fas fa-book mr-2"></i>Travel Policies
+                    </a>
+                    <a href="/passenger/contact-support" class="nav-link">
+                        <i class="fas fa-headset mr-2"></i>Contact Support
+                    </a>
+                </div>
+                
+                <div class="flex items-center">
+                    <div class="relative">
+                        <button onclick="toggleProfileMenu()" class="flex items-center space-x-2 bg-gray-100 rounded-full px-3 py-2 hover:bg-gray-200">
+                            <div class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
+                                <i class="fas fa-user text-white text-sm"></i>
+                            </div>
+                            <span class="text-gray-700"><%= user.name %></span>
+                            <i class="fas fa-chevron-down text-gray-500"></i>
+                        </button>
+                        
+                        <div id="profileMenu" class="hidden absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg z-50">
+                            <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">
+                                <i class="fas fa-user mr-2"></i>My Profile
+                            </a>
+                            <a href="/logout" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">
+                                <i class="fas fa-sign-out-alt mr-2"></i>Sign Out
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 py-8">
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold text-gray-800 mb-2">Manage Booking</h1>
+            <p class="text-gray-600">View, modify, or cancel your existing bookings</p>
+        </div>
+
+        <!-- Booking Search Form -->
+        <div class="card mb-8">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4">Find Your Booking</h2>
+            <form id="bookingSearchForm" class="space-y-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-gray-700 text-sm font-bold mb-2">Booking Reference (PNR) *</label>
+                        <input type="text" name="pnr" placeholder="e.g., ABC123" class="form-input" required>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 text-sm font-bold mb-2">Last Name *</label>
+                        <input type="text" name="lastName" placeholder="As shown on booking" class="form-input" required>
+                    </div>
+                </div>
+                <div class="flex justify-end">
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-search mr-2"></i>Find Booking
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Booking Details (Hidden by default) -->
+        <div id="bookingDetails" class="hidden space-y-6">
+            <!-- Booking Summary -->
+            <div class="card">
+                <div class="flex justify-between items-start mb-6">
+                    <div>
+                        <h2 class="text-xl font-semibold text-gray-800">Booking Reference: ABC123</h2>
+                        <p class="text-gray-600">Booked on January 10, 2024</p>
+                    </div>
+                    <span class="px-3 py-1 text-sm font-semibold rounded-full bg-green-100 text-green-800">
+                        Confirmed
+                    </span>
+                </div>
+
+                <!-- Passenger Information -->
+                <div class="mb-6">
+                    <h3 class="text-lg font-medium text-gray-800 mb-3">Passenger Information</h3>
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <p class="text-sm text-gray-600">Name</p>
+                                <p class="font-medium">John Doe</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-600">Email</p>
+                                <p class="font-medium">john@example.com</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-600">Phone</p>
+                                <p class="font-medium">+1 (555) 123-4567</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-600">Seat</p>
+                                <p class="font-medium">12A (Window)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Flight Details -->
+                <div class="mb-6">
+                    <h3 class="text-lg font-medium text-gray-800 mb-3">Flight Details</h3>
+                    <div class="bg-blue-50 p-4 rounded-lg">
+                        <div class="flex justify-between items-center mb-4">
+                            <h4 class="font-semibold text-blue-800">Flight AA101</h4>
+                            <span class="text-sm text-blue-600">January 15, 2024</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div>
+                                <p class="text-sm text-blue-600">Departure</p>
+                                <p class="font-semibold text-blue-800">08:00 AM</p>
+                                <p class="text-sm text-blue-600">New York (JFK)</p>
+                                <p class="text-sm text-blue-600">Terminal 4, Gate A12</p>
+                            </div>
+                            <div class="text-center">
+                                <p class="text-sm text-blue-600">Duration</p>
+                                <p class="font-semibold text-blue-800">5h 30m</p>
+                                <div class="flex items-center justify-center my-2">
+                                    <div class="w-4 h-4 bg-blue-600 rounded-full"></div>
+                                    <div class="flex-1 h-0.5 bg-blue-300 mx-2"></div>
+                                    <i class="fas fa-plane text-blue-600"></i>
+                                    <div class="flex-1 h-0.5 bg-blue-300 mx-2"></div>
+                                    <div class="w-4 h-4 bg-blue-600 rounded-full"></div>
+                                </div>
+                                <p class="text-sm text-blue-600">Direct Flight</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-sm text-blue-600">Arrival</p>
+                                <p class="font-semibold text-blue-800">11:30 AM</p>
+                                <p class="text-sm text-blue-600">Los Angeles (LAX)</p>
+                                <p class="text-sm text-blue-600">Terminal 2, Gate B15</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Booking Actions -->
+                <div class="flex flex-wrap gap-4">
+                    <button onclick="modifyBooking()" class="btn-primary">
+                        <i class="fas fa-edit mr-2"></i>Modify Booking
+                    </button>
+                    <button onclick="selectSeat()" class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded">
+                        <i class="fas fa-chair mr-2"></i>Select Seat
+                    </button>
+                    <button onclick="addServices()" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded">
+                        <i class="fas fa-plus mr-2"></i>Add Services
+                    </button>
+                    <button onclick="checkIn()" class="bg-yellow-600 hover:bg-yellow-700 text-white font-bold py-2 px-4 rounded">
+                        <i class="fas fa-check mr-2"></i>Check In
+                    </button>
+                    <button onclick="cancelBooking()" class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded">
+                        <i class="fas fa-times mr-2"></i>Cancel Booking
+                    </button>
+                </div>
+            </div>
+
+            <!-- Additional Services -->
+            <div class="card">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">Additional Services</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="border border-gray-200 rounded-lg p-4 hover:border-blue-300 cursor-pointer">
+                        <div class="flex items-center mb-2">
+                            <i class="fas fa-suitcase text-blue-600 mr-2"></i>
+                            <h4 class="font-medium">Extra Baggage</h4>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-2">Add extra checked baggage</p>
+                        <p class="font-semibold text-blue-600">From $50</p>
+                    </div>
+                    
+                    <div class="border border-gray-200 rounded-lg p-4 hover:border-blue-300 cursor-pointer">
+                        <div class="flex items-center mb-2">
+                            <i class="fas fa-utensils text-green-600 mr-2"></i>
+                            <h4 class="font-medium">Special Meals</h4>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-2">Pre-order your meal</p>
+                        <p class="font-semibold text-green-600">From $25</p>
+                    </div>
+                    
+                    <div class="border border-gray-200 rounded-lg p-4 hover:border-blue-300 cursor-pointer">
+                        <div class="flex items-center mb-2">
+                            <i class="fas fa-wifi text-purple-600 mr-2"></i>
+                            <h4 class="font-medium">In-flight WiFi</h4>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-2">Stay connected during flight</p>
+                        <p class="font-semibold text-purple-600">From $15</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Need Help Section -->
+            <div class="card bg-blue-50 border-blue-200">
+                <div class="flex items-center mb-4">
+                    <i class="fas fa-question-circle text-blue-600 text-xl mr-3"></i>
+                    <h3 class="text-lg font-semibold text-blue-800">Need Help with Your Booking?</h3>
+                </div>
+                <p class="text-blue-700 mb-4">Our AI assistant can help you with booking modifications, seat selection, and more.</p>
+                <button onclick="askAboutBooking()" class="btn-primary">
+                    <i class="fas fa-comments mr-2"></i>Chat with AeroAssist
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chatbot Widget -->
+    <div class="chatbot-widget">
+        <button onclick="toggleChatbot()" class="chatbot-button">
+            <i class="fas fa-comments text-xl"></i>
+        </button>
+    </div>
+
+    <!-- Chatbot Modal -->
+    <div id="chatbotModal" class="hidden fixed inset-0 bg-gray-600 bg-opacity-50 z-50 flex items-end justify-end p-4">
+        <div class="bg-white rounded-lg shadow-xl w-96 h-96 flex flex-col">
+            <div class="bg-blue-600 text-white p-4 rounded-t-lg flex justify-between items-center">
+                <div class="flex items-center">
+                    <i class="fas fa-robot mr-2"></i>
+                    <span class="font-semibold">AeroAssist AI</span>
+                </div>
+                <button onclick="toggleChatbot()" class="text-white hover:text-gray-200">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div id="chatMessages" class="flex-1 p-4 overflow-y-auto bg-gray-50">
+                <div class="mb-4">
+                    <div class="bg-blue-100 p-3 rounded-lg max-w-xs">
+                        <p class="text-sm">Hello! I can help you manage your booking. What would you like to do?</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="p-4 border-t">
+                <div class="flex space-x-2">
+                    <input type="text" id="chatInput" placeholder="Ask about your booking..." class="flex-1 form-input text-sm">
+                    <button onclick="sendMessage()" class="btn-primary text-sm">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+                <div class="flex flex-wrap gap-2 mt-2">
+                    <button onclick="quickMessage('modify booking')" class="text-xs bg-gray-200 hover:bg-gray-300 px-2 py-1 rounded">Modify Booking</button>
+                    <button onclick="quickMessage('seat selection')" class="text-xs bg-gray-200 hover:bg-gray-300 px-2 py-1 rounded">Seat Selection</button>
+                    <button onclick="quickMessage('cancel booking')" class="text-xs bg-gray-200 hover:bg-gray-300 px-2 py-1 rounded">Cancel Booking</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .nav-link {
+            @apply text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition duration-200;
+        }
+        .nav-link.active {
+            @apply text-blue-600 bg-blue-50;
+        }
+    </style>
+
+    <script>
+        function toggleProfileMenu() {
+            const menu = document.getElementById('profileMenu');
+            menu.classList.toggle('hidden');
+        }
+        
+        function toggleChatbot() {
+            const modal = document.getElementById('chatbotModal');
+            modal.classList.toggle('hidden');
+        }
+        
+        function quickMessage(message) {
+            document.getElementById('chatInput').value = message;
+            sendMessage();
+        }
+        
+        function askAboutBooking() {
+            toggleChatbot();
+            setTimeout(() => {
+                quickMessage('I need help with my booking ABC123');
+            }, 500);
+        }
+        
+        function modifyBooking() {
+            alert('Modify booking feature - You can change dates, times, or destinations. Additional fees may apply.');
+        }
+        
+        function selectSeat() {
+            alert('Seat selection feature - Choose your preferred seat from available options.');
+        }
+        
+        function addServices() {
+            alert('Additional services feature - Add extra baggage, meals, or other services.');
+        }
+        
+        function checkIn() {
+            alert('Online check-in feature - Check in 24 hours before departure.');
+        }
+        
+        function cancelBooking() {
+            if (confirm('Are you sure you want to cancel this booking? Cancellation fees may apply.')) {
+                alert('Booking cancellation initiated. You will receive a confirmation email shortly.');
+            }
+        }
+        
+        document.getElementById('bookingSearchForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const pnr = formData.get('pnr');
+            const lastName = formData.get('lastName');
+            
+            // Simulate booking lookup
+            if (pnr && lastName) {
+                document.getElementById('bookingDetails').classList.remove('hidden');
+                document.getElementById('bookingDetails').scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+        
+        async function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            if (!message) return;
+            
+            const messagesContainer = document.getElementById('chatMessages');
+            
+            // Add user message
+            messagesContainer.innerHTML += `
+                <div class="mb-4 flex justify-end">
+                    <div class="bg-blue-600 text-white p-3 rounded-lg max-w-xs">
+                        <p class="text-sm">${message}</p>
+                    </div>
+                </div>
+            `;
+            
+            input.value = '';
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            
+            // Show typing indicator
+            messagesContainer.innerHTML += `
+                <div id="typing" class="mb-4">
+                    <div class="bg-gray-200 p-3 rounded-lg max-w-xs">
+                        <p class="text-sm text-gray-600">AeroAssist is typing...</p>
+                    </div>
+                </div>
+            `;
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            
+            try {
+                const response = await fetch('/api/chatbot', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message, intent: 'booking_management' })
+                });
+                
+                const data = await response.json();
+                
+                // Remove typing indicator
+                document.getElementById('typing').remove();
+                
+                // Add bot response
+                messagesContainer.innerHTML += `
+                    <div class="mb-4">
+                        <div class="bg-blue-100 p-3 rounded-lg max-w-xs">
+                            <p class="text-sm">${data.response}</p>
+                        </div>
+                    </div>
+                `;
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                
+            } catch (error) {
+                document.getElementById('typing').remove();
+                messagesContainer.innerHTML += `
+                    <div class="mb-4">
+                        <div class="bg-red-100 p-3 rounded-lg max-w-xs">
+                            <p class="text-sm text-red-600">Sorry, I'm having trouble connecting. Please try again.</p>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+        
+        // Send message on Enter key
+        document.getElementById('chatInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+        
+        // Close menus when clicking outside
+        document.addEventListener('click', function(event) {
+            const profileMenu = document.getElementById('profileMenu');
+            
+            if (!event.target.closest('button')) {
+                profileMenu.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>

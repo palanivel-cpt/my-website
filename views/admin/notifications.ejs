@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications - AeroAssist</title>
+    <link href="/css/output.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100">
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <div class="bg-white w-64 shadow-lg">
+            <div class="p-4 border-b">
+                <div class="flex items-center">
+                    <div class="bg-blue-600 rounded-full p-2 mr-3">
+                        <i class="fas fa-plane text-white"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-800">AeroAssist</h1>
+                        <p class="text-sm text-gray-600">Admin Panel</p>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="mt-4">
+                <a href="/admin/dashboard" class="sidebar-link">
+                    <i class="fas fa-tachometer-alt mr-3"></i>
+                    Dashboard
+                </a>
+                <a href="/admin/flights" class="sidebar-link">
+                    <i class="fas fa-plane mr-3"></i>
+                    Flight Management
+                </a>
+                <a href="/admin/queries" class="sidebar-link">
+                    <i class="fas fa-comments mr-3"></i>
+                    Passenger Queries
+                </a>
+                <a href="/admin/policies" class="sidebar-link">
+                    <i class="fas fa-book mr-3"></i>
+                    Policies & Knowledge Base
+                </a>
+                <a href="/admin/analytics" class="sidebar-link">
+                    <i class="fas fa-chart-bar mr-3"></i>
+                    Chatbot Analytics
+                </a>
+                <a href="/admin/notifications" class="sidebar-link active">
+                    <i class="fas fa-bell mr-3"></i>
+                    Notifications
+                </a>
+                <a href="/admin/settings" class="sidebar-link">
+                    <i class="fas fa-cog mr-3"></i>
+                    Settings
+                </a>
+            </nav>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- Header -->
+            <header class="bg-white shadow-sm border-b">
+                <div class="flex justify-between items-center px-6 py-4">
+                    <h2 class="text-2xl font-semibold text-gray-800">Notifications</h2>
+                    
+                    <div class="flex items-center space-x-4">
+                        <div class="relative">
+                            <button onclick="toggleProfileMenu()" class="flex items-center space-x-2 bg-gray-100 rounded-full px-3 py-2 hover:bg-gray-200">
+                                <div class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-user text-white text-sm"></i>
+                                </div>
+                                <span class="text-gray-700"><%= user.name %></span>
+                                <i class="fas fa-chevron-down text-gray-500"></i>
+                            </button>
+                            
+                            <div id="profileMenu" class="hidden absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg z-50">
+                                <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">
+                                    <i class="fas fa-user mr-2"></i>My Profile
+                                </a>
+                                <a href="/logout" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">
+                                    <i class="fas fa-sign-out-alt mr-2"></i>Sign Out
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Page Content -->
+            <main class="flex-1 overflow-y-auto p-6">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Send Notification Form -->
+                    <div class="card">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">Send New Notification</h3>
+                        <form id="notificationForm">
+                            <div class="mb-4">
+                                <label class="block text-gray-700 text-sm font-bold mb-2">Title *</label>
+                                <input type="text" name="title" class="form-input" placeholder="e.g., Flight AA101 Delayed" required>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label class="block text-gray-700 text-sm font-bold mb-2">Message *</label>
+                                <textarea name="message" rows="4" class="form-input" placeholder="Enter notification message..." required></textarea>
+                            </div>
+                            
+                            <div class="grid grid-cols-2 gap-4 mb-4">
+                                <div>
+                                    <label class="block text-gray-700 text-sm font-bold mb-2">Flight Number</label>
+                                    <input type="text" name="flightNumber" class="form-input" placeholder="e.g., AA101">
+                                </div>
+                                <div>
+                                    <label class="block text-gray-700 text-sm font-bold mb-2">Route</label>
+                                    <input type="text" name="route" class="form-input" placeholder="e.g., JFK-LAX">
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label class="block text-gray-700 text-sm font-bold mb-2">Target Region</label>
+                                <select name="region" class="form-input">
+                                    <option value="all">All Passengers</option>
+                                    <option value="flight">Specific Flight</option>
+                                    <option value="route">Specific Route</option>
+                                    <option value="region">Geographic Region</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label class="block text-gray-700 text-sm font-bold mb-2">Notification Channels</label>
+                                <div class="space-y-2">
+                                    <label class="flex items-center">
+                                        <input type="checkbox" name="channels" value="website" class="mr-2" checked>
+                                        <span class="text-sm">Website</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" name="channels" value="email" class="mr-2">
+                                        <span class="text-sm">Email</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" name="channels" value="sms" class="mr-2">
+                                        <span class="text-sm">SMS</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" name="channels" value="push" class="mr-2">
+                                        <span class="text-sm">Push Notification</span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label class="block text-gray-700 text-sm font-bold mb-2">Priority Level</label>
+                                <select name="priority" class="form-input">
+                                    <option value="low">Low</option>
+                                    <option value="medium" selected>Medium</option>
+                                    <option value="high">High</option>
+                                    <option value="urgent">Urgent</option>
+                                </select>
+                            </div>
+                            
+                            <div class="flex space-x-2">
+                                <button type="submit" class="btn-primary flex-1">
+                                    <i class="fas fa-paper-plane mr-2"></i>Send Notification
+                                </button>
+                                <button type="button" onclick="scheduleNotification()" class="btn-secondary">
+                                    <i class="fas fa-clock mr-2"></i>Schedule
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <!-- Recent Notifications -->
+                    <div class="card">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">Recent Notifications</h3>
+                        <div class="space-y-4 max-h-96 overflow-y-auto">
+                            <div class="border-l-4 border-red-500 bg-red-50 p-4 rounded">
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <h4 class="font-medium text-red-800">Flight AA202 Cancelled</h4>
+                                        <p class="text-sm text-red-600 mt-1">Due to severe weather conditions, flight AA202 from ORD to MIA has been cancelled.</p>
+                                        <div class="flex items-center mt-2 space-x-4">
+                                            <span class="text-xs text-red-500">
+                                                <i class="fas fa-clock mr-1"></i>2 hours ago
+                                            </span>
+                                            <span class="text-xs text-red-500">
+                                                <i class="fas fa-users mr-1"></i>156 passengers
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <span class="px-2 py-1 text-xs bg-red-100 text-red-800 rounded-full">Urgent</span>
+                                </div>
+                            </div>
+                            
+                            <div class="border-l-4 border-yellow-500 bg-yellow-50 p-4 rounded">
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <h4 class="font-medium text-yellow-800">Gate Change - AA101</h4>
+                                        <p class="text-sm text-yellow-600 mt-1">Flight AA101 gate changed from A12 to B15. Please check departure boards.</p>
+                                        <div class="flex items-center mt-2 space-x-4">
+                                            <span class="text-xs text-yellow-500">
+                                                <i class="fas fa-clock mr-1"></i>4 hours ago
+                                            </span>
+                                            <span class="text-xs text-yellow-500">
+                                                <i class="fas fa-users mr-1"></i>89 passengers
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <span class="px-2 py-1 text-xs bg-yellow-100 text-yellow-800 rounded-full">Medium</span>
+                                </div>
+                            </div>
+                            
+                            <div class="border-l-4 border-blue-500 bg-blue-50 p-4 rounded">
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <h4 class="font-medium text-blue-800">New Baggage Policy Update</h4>
+                                        <p class="text-sm text-blue-600 mt-1">Updated baggage allowance policy effective from next month.</p>
+                                        <div class="flex items-center mt-2 space-x-4">
+                                            <span class="text-xs text-blue-500">
+                                                <i class="fas fa-clock mr-1"></i>1 day ago
+                                            </span>
+                                            <span class="text-xs text-blue-500">
+                                                <i class="fas fa-users mr-1"></i>All passengers
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <span class="px-2 py-1 text-xs bg-blue-100 text-blue-800 rounded-full">Low</span>
+                                </div>
+                            </div>
+                            
+                            <div class="border-l-4 border-green-500 bg-green-50 p-4 rounded">
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <h4 class="font-medium text-green-800">System Maintenance Complete</h4>
+                                        <p class="text-sm text-green-600 mt-1">Scheduled maintenance completed. All systems operational.</p>
+                                        <div class="flex items-center mt-2 space-x-4">
+                                            <span class="text-xs text-green-500">
+                                                <i class="fas fa-clock mr-1"></i>2 days ago
+                                            </span>
+                                            <span class="text-xs text-green-500">
+                                                <i class="fas fa-users mr-1"></i>System notification
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <span class="px-2 py-1 text-xs bg-green-100 text-green-800 rounded-full">Low</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    
+    <script>
+        function toggleProfileMenu() {
+            const menu = document.getElementById('profileMenu');
+            menu.classList.toggle('hidden');
+        }
+        
+        function scheduleNotification() {
+            alert('Schedule notification feature - Coming soon!');
+        }
+
+        document.getElementById('notificationForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            
+            // Get selected channels
+            const channels = [];
+            document.querySelectorAll('input[name="channels"]:checked').forEach(checkbox => {
+                channels.push(checkbox.value);
+            });
+            
+            const data = {
+                title: formData.get('title'),
+                message: formData.get('message'),
+                flightNumber: formData.get('flightNumber'),
+                route: formData.get('route'),
+                region: formData.get('region'),
+                channels: channels,
+                priority: formData.get('priority')
+            };
+            
+            try {
+                const response = await fetch('/api/notifications', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                
+                if (response.ok) {
+                    alert('Notification sent successfully!');
+                    e.target.reset();
+                    // Reset checkboxes
+                    document.querySelector('input[name="channels"][value="website"]').checked = true;
+                }
+            } catch (error) {
+                alert('Error sending notification');
+            }
+        });
+        
+        // Close profile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const menu = document.getElementById('profileMenu');
+            const button = event.target.closest('button');
+            if (!button || !button.onclick) {
+                menu.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>

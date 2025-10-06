@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Policies - AeroAssist</title>
+    <link href="/css/output.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <div class="bg-blue-600 rounded-full p-2 mr-3">
+                            <i class="fas fa-plane text-white"></i>
+                        </div>
+                        <div>
+                            <h1 class="text-xl font-bold text-gray-800">AeroAssist</h1>
+                            <p class="text-xs text-gray-600">AI-Powered Support</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="/passenger/home" class="nav-link">
+                        <i class="fas fa-home mr-2"></i>Home
+                    </a>
+                    <a href="/passenger/flight-status" class="nav-link">
+                        <i class="fas fa-plane mr-2"></i>Flight Status
+                    </a>
+                    <a href="/passenger/manage-booking" class="nav-link">
+                        <i class="fas fa-ticket-alt mr-2"></i>Manage Booking
+                    </a>
+                    <a href="/passenger/rebooking-refunds" class="nav-link">
+                        <i class="fas fa-exchange-alt mr-2"></i>Rebooking & Refunds
+                    </a>
+                    <a href="/passenger/baggage-help" class="nav-link">
+                        <i class="fas fa-suitcase mr-2"></i>Baggage Help
+                    </a>
+                    <a href="/passenger/travel-policies" class="nav-link active">
+                        <i class="fas fa-book mr-2"></i>Travel Policies
+                    </a>
+                    <a href="/passenger/contact-support" class="nav-link">
+                        <i class="fas fa-headset mr-2"></i>Contact Support
+                    </a>
+                </div>
+                
+                <div class="flex items-center">
+                    <div class="relative">
+                        <button onclick="toggleProfileMenu()" class="flex items-center space-x-2 bg-gray-100 rounded-full px-3 py-2 hover:bg-gray-200">
+                            <div class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
+                                <i class="fas fa-user text-white text-sm"></i>
+                            </div>
+                            <span class="text-gray-700"><%= user.name %></span>
+                            <i class="fas fa-chevron-down text-gray-500"></i>
+                        </button>
+                        
+                        <div id="profileMenu" class="hidden absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg z-50">
+                            <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">
+                                <i class="fas fa-user mr-2"></i>My Profile
+                            </a>
+                            <a href="/logout" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">
+                                <i class="fas fa-sign-out-alt mr-2"></i>Sign Out
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 py-8">
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold text-gray-800 mb-2">Travel Policies</h1>
+            <p class="text-gray-600">Comprehensive guide to our travel policies and guidelines</p>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="card mb-8">
+            <div class="flex items-center space-x-4">
+                <div class="flex-1">
+                    <input type="text" id="policySearch" placeholder="Search policies..." class="form-input">
+                </div>
+                <button onclick="searchPolicies()" class="btn-primary">
+                    <i class="fas fa-search mr-2"></i>Search
+                </button>
+            </div>
+        </div>
+
+        <!-- Policy Categories -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+            <div class="card hover:shadow-lg transition duration-200 cursor-pointer" onclick="showCategory('baggage')">
+                <div class="flex items-center mb-4">
+                    <div class="bg-blue-100 p-3 rounded-full mr-4">
+                        <i class="fas fa-suitcase text-blue-600 text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-gray-800">Baggage Policies</h3>
+                        <p class="text-sm text-gray-600">Allowances, restrictions, and fees</p>
+                    </div>
+                </div>
+                <div class="text-blue-600 font-medium">
+                    <i class="fas fa-arrow-right mr-2"></i>View Policies
+                </div>
+            </div>
+            
+            <div class="card hover:shadow-lg transition duration-200 cursor-pointer" onclick="showCategory('refund')">
+                <div class="flex items-center mb-4">
+                    <div class="bg-green-100 p-3 rounded-full mr-4">
+                        <i class="fas fa-money-bill-wave text-green-600 text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-gray-800">Refund & Cancellation</h3>
+                        <p class="text-sm text-gray-600">Refund rules and procedures</p>
+                    </div>
+                </div>
+                <div class="text-green-600 font-medium">
+                    <i class="fas fa-arrow-right mr-2"></i>View Policies
+                </div>
+            </div>
+            
+            <div class="card hover:shadow-lg transition duration-200 cursor-pointer" onclick="showCategory('checkin')">
+                <div class="flex items-center mb-4">
+                    <div class="bg-purple-100 p-3 rounded-full mr-4">
+                        <i class="fas fa-check text-purple-600 text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-gray-800">Check-in Policies</h3>
+                        <p class="text-sm text-gray-600">Online and airport check-in rules</p>
+                    </div>
+                </div>
+                <div class="text-purple-600 font-medium">
+                    <i class="fas fa-arrow-right mr-2"></i>View Policies
+                </div>
+            </div>
+            
+            <div class="card hover:shadow-lg transition duration-200 cursor-pointer" onclick="showCategory('special')">
+                <div class="flex items-center mb-4">
+                    <div class="bg-yellow-100 p-3 rounded-full mr-4">
+                        <i class="fas fa-wheelchair text-yellow-600 text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-gray-800">Special Services</h3>
+                        <p class="text-sm text-gray-600">Accessibility and special needs</p>
+                    </div>
+                </div>
+                <div class="text-yellow-600 font-medium">
+                    <i class="fas fa-arrow-right mr-2"></i>View Policies
+                </div>
+            </div>
+            
+            <div class="card hover:shadow-lg transition duration-200 cursor-pointer" onclick="showCategory('travel')">
+                <div class="flex items-center mb-4">
+                    <div class="bg-red-100 p-3 rounded-full mr-4">
+                        <i class="fas fa-passport text-red-600 text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-gray-800">Travel Requirements</h3>
+                        <p class="text-sm text-gray-600">Documentation and visa info</p>
+                    </div>
+                </div>
+                <div class="text-red-600 font-medium">
+                    <i class="fas fa-arrow-right mr-2"></i>View Policies
+                </div>
+            </div>
+            
+            <div class="card hover:shadow-lg transition duration-200 cursor-pointer" onclick="showCategory('health')">
+                <div class="flex items-center mb-4">
+                    <div class="bg-indigo-100 p-3 rounded-full mr-4">
+                        <i class="fas fa-heartbeat text-indigo-600 text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-gray-800">Health & Safety</h3>
+                        <p class="text-sm text-gray-600">COVID-19 and health protocols</p>
+                    </div>
+                </div>
+                <div class="text-indigo-600 font-medium">
+                    <i class="fas fa-arrow-right mr-2"></i>View Policies
+                </div>
+            </div>
+        </div>
+
+        <!-- Policy Content (Dynamic) -->
+        <div id="policyContent" class="space-y-6">
+            <!-- Default content showing all policies -->
+            <% policies.forEach(policy => { %>
+                <div class="card policy-item" data-category="<%= policy.category.toLowerCase() %>">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-xl font-semibold text-gray-800"><%= policy.title %></h3>
+                            <div class="flex items-center mt-2 space-x-4">
+                                <span class="px-2 py-1 text-xs bg-purple-100 text-purple-800 rounded-full">
+                                    <%= policy.category %>
+                                </span>
+                                <span class="text-sm text-gray-600">
+                                    <i class="fas fa-globe mr-1"></i><%= policy.region %>
+                                </span>
+                                <span class="text-sm text-gray-600">
+                                    <i class="fas fa-calendar mr-1"></i>Updated: <%= policy.updatedOn %>
+                                </span>
+                            </div>
+                        </div>
+                        <button onclick="askAboutPolicy('<%= policy.title %>')" class="text-blue-600 hover:text-blue-800">
+                            <i class="fas fa-comments"></i>
+                        </button>
+                    </div>
+                    
+                    <p class="text-gray-600 mb-4"><%= policy.summary %></p>
+                    
+                    <div class="bg-gray-50 p-4 rounded-lg mb-4">
+                        <h4 class="font-medium text-gray-800 mb-2">Key Points:</h4>
+                        <ul class="space-y-1 text-sm text-gray-600">
+                            <% if (policy.category === 'Baggage') { %>
+                                <li>• Carry-on: 1 bag up to 7kg, dimensions: 56cm x 36cm x 23cm</li>
+                                <li>• Checked baggage: 1 bag up to 23kg (Economy), 2 bags up to 32kg each (Business)</li>
+                                <li>• Excess baggage fee: $50 per additional bag</li>
+                                <li>• Prohibited items: Liquids over 100ml, sharp objects, firearms</li>
+                            <% } else if (policy.category === 'Refund') { %>
+                                <li>• Full refund for airline-cancelled flights</li>
+                                <li>• Refundable tickets: Full refund minus cancellation fee</li>
+                                <li>• Non-refundable tickets: Taxes and fees refundable</li>
+                                <li>• Processing time: 7-10 business days</li>
+                            <% } else { %>
+                                <li>• Policy details available in full document</li>
+                                <li>• Contact support for specific questions</li>
+                                <li>• Regular updates based on regulations</li>
+                            <% } %>
+                        </ul>
+                    </div>
+                    
+                    <div class="flex justify-between items-center">
+                        <button onclick="viewFullPolicy('<%= policy.id %>')" class="text-blue-600 hover:text-blue-800 text-sm font-medium">
+                            <i class="fas fa-file-alt mr-1"></i>View Full Policy
+                        </button>
+                        <button onclick="askAboutPolicy('<%= policy.title %>')" class="btn-primary text-sm">
+                            <i class="fas fa-comments mr-1"></i>Ask AeroAssist
+                        </button>
+                    </div>
+                </div>
+            <% }); %>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="card mt-8">
+            <h3 class="text-lg font-semibold text-gray-800 mb-4">Quick Links</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <a href="#" class="flex items-center p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition duration-200">
+                    <i class="fas fa-file-pdf text-red-600 mr-3"></i>
+                    <div>
+                        <p class="font-medium text-gray-800">Terms & Conditions</p>
+                        <p class="text-xs text-gray-600">Full legal terms</p>
+                    </div>
+                </a>
+                
+                <a href="#" class="flex items-center p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition duration-200">
+                    <i class="fas fa-shield-alt text-green-600 mr-3"></i>
+                    <div>
+                        <p class="font-medium text-gray-800">Privacy Policy</p>
+                        <p class="text-xs text-gray-600">Data protection</p>
+                    </div>
+                </a>
+                
+                <a href="#" class="flex items-center p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition duration-200">
+                    <i class="fas fa-balance-scale text-blue-600 mr-3"></i>
+                    <div>
+                        <p class="font-medium text-gray-800">Passenger Rights</p>
+                        <p class="text-xs text-gray-600">Your rights & protections</p>
+                    </div>
+                </a>
+                
+                <a href="#" class="flex items-center p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition duration-200">
+                    <i class="fas fa-question-circle text-purple-600 mr-3"></i>
+                    <div>
+                        <p class="font-medium text-gray-800">FAQ</p>
+                        <p class="text-xs text-gray-600">Common questions</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chatbot Widget -->
+    <div class="chatbot-widget">
+        <button onclick="toggleChatbot()" class="chatbot-button">
+            <i class="fas fa-comments text-xl"></i>
+        </button>
+    </div>
+
+    <!-- Chatbot Modal -->
+    <div id="chatbotModal" class="hidden fixed inset-0 bg-gray-600 bg-opacity-50 z-50 flex items-end justify-end p-4">
+        <div class="bg-white rounded-lg shadow-xl w-96 h-96 flex flex-col">
+            <div class="bg-blue-600 text-white p-4 rounded-t-lg flex justify-between items-center">
+                <div class="flex items-center">
+                    <i class="fas fa-robot mr-2"></i>
+                    <span class="font-semibold">AeroAssist AI</span>
+                </div>
+                <button onclick="toggleChatbot()" class="text-white hover:text-gray-200">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div id="chatMessages" class="flex-1 p-4 overflow-y-auto bg-gray-50">
+                <div class="mb-4">
+                    <div class="bg-blue-100 p-3 rounded-lg max-w-xs">
+                        <p class="text-sm">Hello! I can help you understand our travel policies. What would you like to know?</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="p-4 border-t">
+                <div class="flex space-x-2">
+                    <input type="text" id="chatInput" placeholder="Ask about policies..." class="flex-1 form-input text-sm">
+                    <button onclick="sendMessage()" class="btn-primary text-sm">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+                <div class="flex flex-wrap gap-2 mt-2">
+                    <button onclick="quickMessage('baggage policy')" class="text-xs bg-gray-200 hover:bg-gray-300 px-2 py-1 rounded">Baggage Policy</button>
+                    <button onclick="quickMessage('refund policy')" class="text-xs bg-gray-200 hover:bg-gray-300 px-2 py-1 rounded">Refund Policy</button>
+                    <button onclick="quickMessage('check-in rules')" class="text-xs bg-gray-200 hover:bg-gray-300 px-2 py-1 rounded">Check-in Rules</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .nav-link {
+            @apply text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition duration-200;
+        }
+        .nav-link.active {
+            @apply text-blue-600 bg-blue-50;
+        }
+    </style>
+
+    <script>
+        function toggleProfileMenu() {
+            const menu = document.getElementById('profileMenu');
+            menu.classList.toggle('hidden');
+        }
+        
+        function toggleChatbot() {
+            const modal = document.getElementById('chatbotModal');
+            modal.classList.toggle('hidden');
+        }
+        
+        function quickMessage(message) {
+            document.getElementById('chatInput').value = message;
+            sendMessage();
+        }
+        
+        function showCategory(category) {
+            const policyItems = document.querySelectorAll('.policy-item');
+            policyItems.forEach(item => {
+                if (category === 'all' || item.dataset.category === category) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+            
+            // Scroll to policy content
+            document.getElementById('policyContent').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function searchPolicies() {
+            const searchTerm = document.getElementById('policySearch').value.toLowerCase();
+            const policyItems = document.querySelectorAll('.policy-item');
+            
+            policyItems.forEach(item => {
+                const title = item.querySelector('h3').textContent.toLowerCase();
+                const summary = item.querySelector('p').textContent.toLowerCase();
+                
+                if (title.includes(searchTerm) || summary.includes(searchTerm)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+        
+        function viewFullPolicy(policyId) {
+            alert(`Opening full policy document for policy #${policyId}`);
+        }
+        
+        function askAboutPolicy(policyTitle) {
+            toggleChatbot();
+            setTimeout(() => {
+                quickMessage(`Can you explain the ${policyTitle} in detail?`);
+            }, 500);
+        }
+        
+        // Search on Enter key
+        document.getElementById('policySearch').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchPolicies();
+            }
+        });
+        
+        async function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            if (!message) return;
+            
+            const messagesContainer = document.getElementById('chatMessages');
+            
+            // Add user message
+            messagesContainer.innerHTML += `
+                <div class="mb-4 flex justify-end">
+                    <div class="bg-blue-600 text-white p-3 rounded-lg max-w-xs">
+                        <p class="text-sm">${message}</p>
+                    </div>
+                </div>
+            `;
+            
+            input.value = '';
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            
+            // Show typing indicator
+            messagesContainer.innerHTML += `
+                <div id="typing" class="mb-4">
+                    <div class="bg-gray-200 p-3 rounded-lg max-w-xs">
+                        <p class="text-sm text-gray-600">AeroAssist is typing...</p>
+                    </div>
+                </div>
+            `;
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            
+            try {
+                const response = await fetch('/api/chatbot', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message, intent: 'policy_inquiry' })
+                });
+                
+                const data = await response.json();
+                
+                // Remove typing indicator
+                document.getElementById('typing').remove();
+                
+                // Add bot response
+                messagesContainer.innerHTML += `
+                    <div class="mb-4">
+                        <div class="bg-blue-100 p-3 rounded-lg max-w-xs">
+                            <p class="text-sm">${data.response}</p>
+                        </div>
+                    </div>
+                `;
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                
+            } catch (error) {
+                document.getElementById('typing').remove();
+                messagesContainer.innerHTML += `
+                    <div class="mb-4">
+                        <div class="bg-red-100 p-3 rounded-lg max-w-xs">
+                            <p class="text-sm text-red-600">Sorry, I'm having trouble connecting. Please try again.</p>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+        
+        // Send message on Enter key
+        document.getElementById('chatInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+        
+        // Close menus when clicking outside
+        document.addEventListener('click', function(event) {
+            const profileMenu = document.getElementById('profileMenu');
+            
+            if (!event.target.closest('button')) {
+                profileMenu.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>

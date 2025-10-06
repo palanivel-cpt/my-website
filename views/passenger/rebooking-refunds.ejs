@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rebooking & Refunds - AeroAssist</title>
+    <link href="/css/output.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <div class="bg-blue-600 rounded-full p-2 mr-3">
+                            <i class="fas fa-plane text-white"></i>
+                        </div>
+                        <div>
+                            <h1 class="text-xl font-bold text-gray-800">AeroAssist</h1>
+                            <p class="text-xs text-gray-600">AI-Powered Support</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="/passenger/home" class="nav-link">
+                        <i class="fas fa-home mr-2"></i>Home
+                    </a>
+                    <a href="/passenger/flight-status" class="nav-link">
+                        <i class="fas fa-plane mr-2"></i>Flight Status
+                    </a>
+                    <a href="/passenger/manage-booking" class="nav-link">
+                        <i class="fas fa-ticket-alt mr-2"></i>Manage Booking
+                    </a>
+                    <a href="/passenger/rebooking-refunds" class="nav-link active">
+                        <i class="fas fa-exchange-alt mr-2"></i>Rebooking & Refunds
+                    </a>
+                    <a href="/passenger/baggage-help" class="nav-link">
+                        <i class="fas fa-suitcase mr-2"></i>Baggage Help
+                    </a>
+                    <a href="/passenger/travel-policies" class="nav-link">
+                        <i class="fas fa-book mr-2"></i>Travel Policies
+                    </a>
+                    <a href="/passenger/contact-support" class="nav-link">
+                        <i class="fas fa-headset mr-2"></i>Contact Support
+                    </a>
+                </div>
+                
+                <div class="flex items-center">
+                    <div class="relative">
+                        <button onclick="toggleProfileMenu()" class="flex items-center space-x-2 bg-gray-100 rounded-full px-3 py-2 hover:bg-gray-200">
+                            <div class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
+                                <i class="fas fa-user text-white text-sm"></i>
+                            </div>
+                            <span class="text-gray-700"><%= user.name %></span>
+                            <i class="fas fa-chevron-down text-gray-500"></i>
+                        </button>
+                        
+                        <div id="profileMenu" class="hidden absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg z-50">
+                            <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">
+                                <i class="fas fa-user mr-2"></i>My Profile
+                            </a>
+                            <a href="/logout" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">
+                                <i class="fas fa-sign-out-alt mr-2"></i>Sign Out
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 py-8">
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold text-gray-800 mb-2">Rebooking & Refunds</h1>
+            <p class="text-gray-600">Change your travel plans or request refunds for cancelled flights</p>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+            <div class="card hover:shadow-lg transition duration-200 cursor-pointer" onclick="showRebookingForm()">
+                <div class="flex items-center mb-4">
+                    <div class="bg-blue-100 p-3 rounded-full mr-4">
+                        <i class="fas fa-exchange-alt text-blue-600 text-2xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-800">Rebooking</h3>
+                        <p class="text-gray-600">Change your flight dates or destinations</p>
+                    </div>
+                </div>
+                <div class="text-blue-600 font-medium">
+                    <i class="fas fa-arrow-right mr-2"></i>Start Rebooking Process
+                </div>
+            </div>
+            
+            <div class="card hover:shadow-lg transition duration-200 cursor-pointer" onclick="showRefundForm()">
+                <div class="flex items-center mb-4">
+                    <div class="bg-green-100 p-3 rounded-full mr-4">
+                        <i class="fas fa-money-bill-wave text-green-600 text-2xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-800">Refund Request</h3>
+                        <p class="text-gray-600">Request refund for cancelled flights</p>
+                    </div>
+                </div>
+                <div class="text-green-600 font-medium">
+                    <i class="fas fa-arrow-right mr-2"></i>Request Refund
+                </div>
+            </div>
+        </div>
+
+        <!-- Eligibility Checker -->
+        <div class="card mb-8">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4">Check Eligibility</h2>
+            <p class="text-gray-600 mb-4">Find out if you're eligible for rebooking or refunds based on your ticket type and circumstances.</p>
+            
+            <form id="eligibilityForm" class="space-y-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-gray-700 text-sm font-bold mb-2">Booking Reference</label>
+                        <input type="text" name="bookingRef" placeholder="e.g., ABC123" class="form-input" required>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 text-sm font-bold mb-2">Reason for Change/Cancellation</label>
+                        <select name="reason" class="form-input" required>
+                            <option value="">Select reason</option>
+                            <option value="flight_cancelled">Flight was cancelled by airline</option>
+                            <option value="flight_delayed">Flight was significantly delayed</option>
+                            <option value="personal_emergency">Personal/family emergency</option>
+                            <option value="medical_reasons">Medical reasons</option>
+                            <option value="schedule_change">Schedule change needed</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="flex justify-end">
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-check mr-2"></i>Check Eligibility
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Eligibility Results (Hidden by default) -->
+        <div id="eligibilityResults" class="hidden card mb-8 bg-green-50 border-green-200">
+            <div class="flex items-center mb-4">
+                <i class="fas fa-check-circle text-green-600 text-2xl mr-3"></i>
+                <h3 class="text-lg font-semibold text-green-800">You're Eligible!</h3>
+            </div>
+            <div class="space-y-3">
+                <div class="flex items-center">
+                    <i class="fas fa-check text-green-600 mr-2"></i>
+                    <span class="text-green-700">Free rebooking available</span>
+                </div>
+                <div class="flex items-center">
+                    <i class="fas fa-check text-green-600 mr-2"></i>
+                    <span class="text-green-700">Full refund eligible (processing time: 7-10 business days)</span>
+                </div>
+                <div class="flex items-center">
+                    <i class="fas fa-info-circle text-blue-600 mr-2"></i>
+                    <span class="text-blue-700">No change fees apply for your ticket type</span>
+                </div>
+            </div>
+            <div class="mt-4">
+                <button onclick="proceedWithRebooking()" class="btn-primary mr-4">
+                    <i class="fas fa-exchange-alt mr-2"></i>Proceed with Rebooking
+                </button>
+                <button onclick="proceedWithRefund()" class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded">
+                    <i class="fas fa-money-bill-wave mr-2"></i>Request Refund
+                </button>
+            </div>
+        </div>
+
+        <!-- Policy Information -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+            <div class="card">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">Rebooking Policy</h3>
+                <div class="space-y-3 text-sm text-gray-600">
+                    <div class="flex items-start">
+                        <i class="fas fa-circle text-blue-600 text-xs mt-2 mr-3"></i>
+                        <p>Free rebooking for flights cancelled by the airline</p>
+                    </div>
+                    <div class="flex items-start">
+                        <i class="fas fa-circle text-blue-600 text-xs mt-2 mr-3"></i>
+                        <p>Change fees may apply for voluntary changes (varies by ticket type)</p>
+                    </div>
+                    <div class="flex items-start">
+                        <i class="fas fa-circle text-blue-600 text-xs mt-2 mr-3"></i>
+                        <p>Fare difference applies when rebooking to higher-priced flights</p>
+                    </div>
+                    <div class="flex items-start">
+                        <i class="fas fa-circle text-blue-600 text-xs mt-2 mr-3"></i>
+                        <p>Same-day changes available for a reduced fee</p>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <button onclick="askAboutRebooking()" class="text-blue-600 hover:text-blue-800 text-sm font-medium">
+                        <i class="fas fa-comments mr-1"></i>Ask AeroAssist about rebooking
+                    </button>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">Refund Policy</h3>
+                <div class="space-y-3 text-sm text-gray-600">
+                    <div class="flex items-start">
+                        <i class="fas fa-circle text-green-600 text-xs mt-2 mr-3"></i>
+                        <p>Full refund for flights cancelled by the airline</p>
+                    </div>
+                    <div class="flex items-start">
+                        <i class="fas fa-circle text-green-600 text-xs mt-2 mr-3"></i>
+                        <p>Refundable tickets: Full refund minus cancellation fee</p>
+                    </div>
+                    <div class="flex items-start">
+                        <i class="fas fa-circle text-green-600 text-xs mt-2 mr-3"></i>
+                        <p>Non-refundable tickets: Taxes and fees refundable</p>
+                    </div>
+                    <div class="flex items-start">
+                        <i class="fas fa-circle text-green-600 text-xs mt-2 mr-3"></i>
+                        <p>Processing time: 7-10 business days to original payment method</p>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <button onclick="askAboutRefunds()" class="text-green-600 hover:text-green-800 text-sm font-medium">
+                        <i class="fas fa-comments mr-1"></i>Ask AeroAssist about refunds
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <div class="card">
+            <h3 class="text-lg font-semibold text-gray-800 mb-4">Frequently Asked Questions</h3>
+            <div class="space-y-4">
+                <div class="border-b border-gray-200 pb-4">
+                    <button onclick="toggleFAQ('faq1')" class="flex justify-between items-center w-full text-left">
+                        <span class="font-medium text-gray-800">How long does it take to process a refund?</span>
+                        <i class="fas fa-chevron-down text-gray-500"></i>
+                    </button>
+                    <div id="faq1" class="hidden mt-2 text-gray-600 text-sm">
+                        Refunds typically take 7-10 business days to process and appear in your original payment method. For credit card payments, it may take an additional 1-2 billing cycles to appear on your statement.
+                    </div>
+                </div>
+                
+                <div class="border-b border-gray-200 pb-4">
+                    <button onclick="toggleFAQ('faq2')" class="flex justify-between items-center w-full text-left">
+                        <span class="font-medium text-gray-800">Can I change my flight to a different destination?</span>
+                        <i class="fas fa-chevron-down text-gray-500"></i>
+                    </button>
+                    <div id="faq2" class="hidden mt-2 text-gray-600 text-sm">
+                        Yes, you can change your destination, but change fees and fare differences may apply. The availability depends on your ticket type and the new destination's fare rules.
+                    </div>
+                </div>
+                
+                <div class="border-b border-gray-200 pb-4">
+                    <button onclick="toggleFAQ('faq3')" class="flex justify-between items-center w-full text-left">
+                        <span class="font-medium text-gray-800">What if my flight was cancelled due to weather?</span>
+                        <i class="fas fa-chevron-down text-gray-500"></i>
+                    </button>
+                    <div id="faq3" class="hidden mt-2 text-gray-600 text-sm">
+                        If your flight was cancelled due to weather or other extraordinary circumstances, you're entitled to free rebooking on the next available flight. Refunds are also available if you choose not to travel.
+                    </div>
+                </div>
+                
+                <div class="pb-4">
+                    <button onclick="toggleFAQ('faq4')" class="flex justify-between items-center w-full text-left">
+                        <span class="font-medium text-gray-800">Are there any fees for same-day flight changes?</span>
+                        <i class="fas fa-chevron-down text-gray-500"></i>
+                    </button>
+                    <div id="faq4" class="hidden mt-2 text-gray-600 text-sm">
+                        Same-day flight changes are available for a reduced fee (typically $75-150) plus any fare difference. This option is subject to availability and must be to the same destination.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chatbot Widget -->
+    <div class="chatbot-widget">
+        <button onclick="toggleChatbot()" class="chatbot-button">
+            <i class="fas fa-comments text-xl"></i>
+        </button>
+    </div>
+
+    <!-- Chatbot Modal -->
+    <div id="chatbotModal" class="hidden fixed inset-0 bg-gray-600 bg-opacity-50 z-50 flex items-end justify-end p-4">
+        <div class="bg-white rounded-lg shadow-xl w-96 h-96 flex flex-col">
+            <div class="bg-blue-600 text-white p-4 rounded-t-lg flex justify-between items-center">
+                <div class="flex items-center">
+                    <i class="fas fa-robot mr-2"></i>
+                    <span class="font-semibold">AeroAssist AI</span>
+                </div>
+                <button onclick="toggleChatbot()" class="text-white hover:text-gray-200">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div id="chatMessages" class="flex-1 p-4 overflow-y-auto bg-gray-50">
+                <div class="mb-4">
+                    <div class="bg-blue-100 p-3 rounded-lg max-w-xs">
+                        <p class="text-sm">Hello! I can help you with rebooking and refund requests. What do you need assistance with?</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="p-4 border-t">
+                <div class="flex space-x-2">
+                    <input type="text" id="chatInput" placeholder="Ask about rebooking or refunds..." class="flex-1 form-input text-sm">
+                    <button onclick="sendMessage()" class="btn-primary text-sm">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+                <div class="flex flex-wrap gap-2 mt-2">
+                    <button onclick="quickMessage('rebooking eligibility')" class="text-xs bg-gray-200 hover:bg-gray-300 px-2 py-1 rounded">Rebooking</button>
+                    <button onclick="quickMessage('refund request')" class="text-xs bg-gray-200 hover:bg-gray-300 px-2 py-1 rounded">Refund</button>
+                    <button onclick="quickMessage('change fees')" class="text-xs bg-gray-200 hover:bg-gray-300 px-2 py-1 rounded">Fees</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .nav-link {
+            @apply text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition duration-200;
+        }
+        .nav-link.active {
+            @apply text-blue-600 bg-blue-50;
+        }
+    </style>
+
+    <script>
+        function toggleProfileMenu() {
+            const menu = document.getElementById('profileMenu');
+            menu.classList.toggle('hidden');
+        }
+        
+        function toggleChatbot() {
+            const modal = document.getElementById('chatbotModal');
+            modal.classList.toggle('hidden');
+        }
+        
+        function quickMessage(message) {
+            document.getElementById('chatInput').value = message;
+            sendMessage();
+        }
+        
+        function askAboutRebooking() {
+            toggleChatbot();
+            setTimeout(() => {
+                quickMessage('I need help with rebooking my flight. What are my options?');
+            }, 500);
+        }
+        
+        function askAboutRefunds() {
+            toggleChatbot();
+            setTimeout(() => {
+                quickMessage('I want to request a refund for my cancelled flight. How do I proceed?');
+            }, 500);
+        }
+        
+        function showRebookingForm() {
+            alert('Rebooking form - You can change your flight dates, times, or destinations here.');
+        }
+        
+        function showRefundForm() {
+            alert('Refund request form - Submit your refund request with required documentation.');
+        }
+        
+        function proceedWithRebooking() {
+            alert('Proceeding with rebooking - You will be redirected to available flight options.');
+        }
+        
+        function proceedWithRefund() {
+            alert('Refund request submitted - You will receive a confirmation email shortly.');
+        }
+        
+        function toggleFAQ(faqId) {
+            const faq = document.getElementById(faqId);
+            const icon = event.target.querySelector('i') || event.target.parentElement.querySelector('i');
+            
+            faq.classList.toggle('hidden');
+            icon.classList.toggle('fa-chevron-down');
+            icon.classList.toggle('fa-chevron-up');
+        }
+        
+        document.getElementById('eligibilityForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const reason = formData.get('reason');
+            
+            // Show eligibility results based on reason
+            const resultsDiv = document.getElementById('eligibilityResults');
+            resultsDiv.classList.remove('hidden');
+            resultsDiv.scrollIntoView({ behavior: 'smooth' });
+        });
+        
+        async function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            if (!message) return;
+            
+            const messagesContainer = document.getElementById('chatMessages');
+            
+            // Add user message
+            messagesContainer.innerHTML += `
+                <div class="mb-4 flex justify-end">
+                    <div class="bg-blue-600 text-white p-3 rounded-lg max-w-xs">
+                        <p class="text-sm">${message}</p>
+                    </div>
+                </div>
+            `;
+            
+            input.value = '';
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            
+            // Show typing indicator
+            messagesContainer.innerHTML += `
+                <div id="typing" class="mb-4">
+                    <div class="bg-gray-200 p-3 rounded-lg max-w-xs">
+                        <p class="text-sm text-gray-600">AeroAssist is typing...</p>
+                    </div>
+                </div>
+            `;
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            
+            try {
+                const response = await fetch('/api/chatbot', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message, intent: 'refund_request' })
+                });
+                
+                const data = await response.json();
+                
+                // Remove typing indicator
+                document.getElementById('typing').remove();
+                
+                // Add bot response
+                messagesContainer.innerHTML += `
+                    <div class="mb-4">
+                        <div class="bg-blue-100 p-3 rounded-lg max-w-xs">
+                            <p class="text-sm">${data.response}</p>
+                        </div>
+                    </div>
+                `;
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                
+            } catch (error) {
+                document.getElementById('typing').remove();
+                messagesContainer.innerHTML += `
+                    <div class="mb-4">
+                        <div class="bg-red-100 p-3 rounded-lg max-w-xs">
+                            <p class="text-sm text-red-600">Sorry, I'm having trouble connecting. Please try again.</p>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+        
+        // Send message on Enter key
+        document.getElementById('chatInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+        
+        // Close menus when clicking outside
+        document.addEventListener('click', function(event) {
+            const profileMenu = document.getElementById('profileMenu');
+            
+            if (!event.target.closest('button')) {
+                profileMenu.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
