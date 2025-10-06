@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flight Status - AeroAssist</title>
+    <link href="/css/output.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <div class="bg-blue-600 rounded-full p-2 mr-3">
+                            <i class="fas fa-plane text-white"></i>
+                        </div>
+                        <div>
+                            <h1 class="text-xl font-bold text-gray-800">AeroAssist</h1>
+                            <p class="text-xs text-gray-600">AI-Powered Support</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="/passenger/home" class="nav-link">
+                        <i class="fas fa-home mr-2"></i>Home
+                    </a>
+                    <a href="/passenger/flight-status" class="nav-link active">
+                        <i class="fas fa-plane mr-2"></i>Flight Status
+                    </a>
+                    <a href="/passenger/manage-booking" class="nav-link">
+                        <i class="fas fa-ticket-alt mr-2"></i>Manage Booking
+                    </a>
+                    <a href="/passenger/rebooking-refunds" class="nav-link">
+                        <i class="fas fa-exchange-alt mr-2"></i>Rebooking & Refunds
+                    </a>
+                    <a href="/passenger/baggage-help" class="nav-link">
+                        <i class="fas fa-suitcase mr-2"></i>Baggage Help
+                    </a>
+                    <a href="/passenger/travel-policies" class="nav-link">
+                        <i class="fas fa-book mr-2"></i>Travel Policies
+                    </a>
+                    <a href="/passenger/contact-support" class="nav-link">
+                        <i class="fas fa-headset mr-2"></i>Contact Support
+                    </a>
+                </div>
+                
+                <div class="flex items-center">
+                    <div class="relative">
+                        <button onclick="toggleProfileMenu()" class="flex items-center space-x-2 bg-gray-100 rounded-full px-3 py-2 hover:bg-gray-200">
+                            <div class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
+                                <i class="fas fa-user text-white text-sm"></i>
+                            </div>
+                            <span class="text-gray-700"><%= user.name %></span>
+                            <i class="fas fa-chevron-down text-gray-500"></i>
+                        </button>
+                        
+                        <div id="profileMenu" class="hidden absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg z-50">
+                            <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">
+                                <i class="fas fa-user mr-2"></i>My Profile
+                            </a>
+                            <a href="/logout" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">
+                                <i class="fas fa-sign-out-alt mr-2"></i>Sign Out
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 py-8">
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold text-gray-800 mb-2">Flight Status</h1>
+            <p class="text-gray-600">Check real-time flight information and updates</p>
+        </div>
+
+        <!-- Search Form -->
+        <div class="card mb-8">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4">Search Flight Status</h2>
+            <form id="flightSearchForm" class="space-y-4">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-gray-700 text-sm font-bold mb-2">Flight Number *</label>
+                        <input type="text" name="flightNumber" placeholder="e.g., AA101" class="form-input" required>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 text-sm font-bold mb-2">Date *</label>
+                        <input type="date" name="date" class="form-input" required>
+                    </div>
+                    <div class="flex items-end">
+                        <button type="submit" class="btn-primary w-full">
+                            <i class="fas fa-search mr-2"></i>Search Flight
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- Flight Results -->
+        <div id="flightResults" class="hidden">
+            <div class="card mb-6">
+                <div class="flex justify-between items-start mb-4">
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-800">Flight AA101</h3>
+                        <p class="text-gray-600">New York (JFK) → Los Angeles (LAX)</p>
+                    </div>
+                    <span id="flightStatus" class="px-3 py-1 text-sm font-semibold rounded-full bg-green-100 text-green-800">
+                        On Time
+                    </span>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                    <div>
+                        <h4 class="font-medium text-gray-700 mb-2">Departure</h4>
+                        <div class="text-2xl font-bold text-gray-800">08:00</div>
+                        <div class="text-sm text-gray-600">Terminal 4, Gate A12</div>
+                    </div>
+                    <div>
+                        <h4 class="font-medium text-gray-700 mb-2">Arrival</h4>
+                        <div class="text-2xl font-bold text-gray-800">11:30</div>
+                        <div class="text-sm text-gray-600">Terminal 2, Gate B15</div>
+                    </div>
+                    <div>
+                        <h4 class="font-medium text-gray-700 mb-2">Duration</h4>
+                        <div class="text-2xl font-bold text-gray-800">5h 30m</div>
+                        <div class="text-sm text-gray-600">Direct Flight</div>
+                    </div>
+                    <div>
+                        <h4 class="font-medium text-gray-700 mb-2">Aircraft</h4>
+                        <div class="text-2xl font-bold text-gray-800">B737</div>
+                        <div class="text-sm text-gray-600">Boeing 737-800</div>
+                    </div>
+                </div>
+                
+                <div class="mt-6 pt-6 border-t border-gray-200">
+                    <button onclick="askAboutFlight()" class="btn-primary">
+                        <i class="fas fa-comments mr-2"></i>Ask AeroAssist about this flight
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Current Flights -->
+        <div class="card">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4">Current Flights</h2>
+            <div class="overflow-x-auto">
+                <table class="min-w-full table-auto">
+                    <thead>
+                        <tr class="bg-gray-50">
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Flight</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Route</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Departure</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Gate</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200">
+                        <% flights.forEach(flight => { %>
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                                    <%= flight.flightNumber %>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                    <%= flight.origin %> → <%= flight.destination %>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                    <%= flight.scheduledTime %>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full 
+                                        <%= flight.status === 'On Time' ? 'bg-green-100 text-green-800' : 
+                                            flight.status === 'Delayed' ? 'bg-yellow-100 text-yellow-800' : 
+                                            'bg-red-100 text-red-800' %>">
+                                        <%= flight.status %>
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                    <%= flight.gate %>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                    <button onclick="viewFlightDetails('<%= flight.flightNumber %>')" class="text-blue-600 hover:text-blue-900 mr-3">
+                                        View Details
+                                    </button>
+                                    <button onclick="askAboutSpecificFlight('<%= flight.flightNumber %>')" class="text-green-600 hover:text-green-900">
+                                        Ask AI
+                                    </button>
+                                </td>
+                            </tr>
+                        <% }); %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chatbot Widget -->
+    <div class="chatbot-widget">
+        <button onclick="toggleChatbot()" class="chatbot-button">
+            <i class="fas fa-comments text-xl"></i>
+        </button>
+    </div>
+
+    <!-- Chatbot Modal -->
+    <div id="chatbotModal" class="hidden fixed inset-0 bg-gray-600 bg-opacity-50 z-50 flex items-end justify-end p-4">
+        <div class="bg-white rounded-lg shadow-xl w-96 h-96 flex flex-col">
+            <div class="bg-blue-600 text-white p-4 rounded-t-lg flex justify-between items-center">
+                <div class="flex items-center">
+                    <i class="fas fa-robot mr-2"></i>
+                    <span class="font-semibold">AeroAssist AI</span>
+                </div>
+                <button onclick="toggleChatbot()" class="text-white hover:text-gray-200">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div id="chatMessages" class="flex-1 p-4 overflow-y-auto bg-gray-50">
+                <div class="mb-4">
+                    <div class="bg-blue-100 p-3 rounded-lg max-w-xs">
+                        <p class="text-sm">Hello! I can help you with flight status information. What would you like to know?</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="p-4 border-t">
+                <div class="flex space-x-2">
+                    <input type="text" id="chatInput" placeholder="Ask about flight status..." class="flex-1 form-input text-sm">
+                    <button onclick="sendMessage()" class="btn-primary text-sm">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+                <div class="flex flex-wrap gap-2 mt-2">
+                    <button onclick="quickMessage('flight status AA101')" class="text-xs bg-gray-200 hover:bg-gray-300 px-2 py-1 rounded">AA101 Status</button>
+                    <button onclick="quickMessage('gate information')" class="text-xs bg-gray-200 hover:bg-gray-300 px-2 py-1 rounded">Gate Info</button>
+                    <button onclick="quickMessage('flight delays')" class="text-xs bg-gray-200 hover:bg-gray-300 px-2 py-1 rounded">Delays</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .nav-link {
+            @apply text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition duration-200;
+        }
+        .nav-link.active {
+            @apply text-blue-600 bg-blue-50;
+        }
+    </style>
+
+    <script>
+        // Set today's date as default
+        document.querySelector('input[name="date"]').value = new Date().toISOString().split('T')[0];
+        
+        function toggleProfileMenu() {
+            const menu = document.getElementById('profileMenu');
+            menu.classList.toggle('hidden');
+        }
+        
+        function toggleChatbot() {
+            const modal = document.getElementById('chatbotModal');
+            modal.classList.toggle('hidden');
+        }
+        
+        function quickMessage(message) {
+            document.getElementById('chatInput').value = message;
+            sendMessage();
+        }
+        
+        function askAboutFlight() {
+            toggleChatbot();
+            setTimeout(() => {
+                quickMessage('Tell me more about flight AA101 status and any potential delays');
+            }, 500);
+        }
+        
+        function askAboutSpecificFlight(flightNumber) {
+            toggleChatbot();
+            setTimeout(() => {
+                quickMessage(`What's the status of flight ${flightNumber}?`);
+            }, 500);
+        }
+        
+        function viewFlightDetails(flightNumber) {
+            // Simulate flight search
+            document.querySelector('input[name="flightNumber"]').value = flightNumber;
+            document.getElementById('flightSearchForm').dispatchEvent(new Event('submit'));
+        }
+        
+        document.getElementById('flightSearchForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const flightNumber = formData.get('flightNumber');
+            const date = formData.get('date');
+            
+            // Show results (simulated)
+            document.getElementById('flightResults').classList.remove('hidden');
+            
+            // Update flight details based on search
+            if (flightNumber.toUpperCase().includes('AA202')) {
+                document.getElementById('flightStatus').textContent = 'Delayed';
+                document.getElementById('flightStatus').className = 'px-3 py-1 text-sm font-semibold rounded-full bg-yellow-100 text-yellow-800';
+            } else {
+                document.getElementById('flightStatus').textContent = 'On Time';
+                document.getElementById('flightStatus').className = 'px-3 py-1 text-sm font-semibold rounded-full bg-green-100 text-green-800';
+            }
+            
+            // Scroll to results
+            document.getElementById('flightResults').scrollIntoView({ behavior: 'smooth' });
+        });
+        
+        async function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            if (!message) return;
+            
+            const messagesContainer = document.getElementById('chatMessages');
+            
+            // Add user message
+            messagesContainer.innerHTML += `
+                <div class="mb-4 flex justify-end">
+                    <div class="bg-blue-600 text-white p-3 rounded-lg max-w-xs">
+                        <p class="text-sm">${message}</p>
+                    </div>
+                </div>
+            `;
+            
+            input.value = '';
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            
+            // Show typing indicator
+            messagesContainer.innerHTML += `
+                <div id="typing" class="mb-4">
+                    <div class="bg-gray-200 p-3 rounded-lg max-w-xs">
+                        <p class="text-sm text-gray-600">AeroAssist is typing...</p>
+                    </div>
+                </div>
+            `;
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            
+            try {
+                const response = await fetch('/api/chatbot', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message, intent: 'flight_status' })
+                });
+                
+                const data = await response.json();
+                
+                // Remove typing indicator
+                document.getElementById('typing').remove();
+                
+                // Add bot response
+                messagesContainer.innerHTML += `
+                    <div class="mb-4">
+                        <div class="bg-blue-100 p-3 rounded-lg max-w-xs">
+                            <p class="text-sm">${data.response}</p>
+                        </div>
+                    </div>
+                `;
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                
+            } catch (error) {
+                document.getElementById('typing').remove();
+                messagesContainer.innerHTML += `
+                    <div class="mb-4">
+                        <div class="bg-red-100 p-3 rounded-lg max-w-xs">
+                            <p class="text-sm text-red-600">Sorry, I'm having trouble connecting. Please try again.</p>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+        
+        // Send message on Enter key
+        document.getElementById('chatInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+        
+        // Close menus when clicking outside
+        document.addEventListener('click', function(event) {
+            const profileMenu = document.getElementById('profileMenu');
+            
+            if (!event.target.closest('button')) {
+                profileMenu.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>

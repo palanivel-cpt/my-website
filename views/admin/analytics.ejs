@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot Analytics - AeroAssist</title>
+    <link href="/css/output.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gray-100">
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <div class="bg-white w-64 shadow-lg">
+            <div class="p-4 border-b">
+                <div class="flex items-center">
+                    <div class="bg-blue-600 rounded-full p-2 mr-3">
+                        <i class="fas fa-plane text-white"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-800">AeroAssist</h1>
+                        <p class="text-sm text-gray-600">Admin Panel</p>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="mt-4">
+                <a href="/admin/dashboard" class="sidebar-link">
+                    <i class="fas fa-tachometer-alt mr-3"></i>
+                    Dashboard
+                </a>
+                <a href="/admin/flights" class="sidebar-link">
+                    <i class="fas fa-plane mr-3"></i>
+                    Flight Management
+                </a>
+                <a href="/admin/queries" class="sidebar-link">
+                    <i class="fas fa-comments mr-3"></i>
+                    Passenger Queries
+                </a>
+                <a href="/admin/policies" class="sidebar-link">
+                    <i class="fas fa-book mr-3"></i>
+                    Policies & Knowledge Base
+                </a>
+                <a href="/admin/analytics" class="sidebar-link active">
+                    <i class="fas fa-chart-bar mr-3"></i>
+                    Chatbot Analytics
+                </a>
+                <a href="/admin/notifications" class="sidebar-link">
+                    <i class="fas fa-bell mr-3"></i>
+                    Notifications
+                </a>
+                <a href="/admin/settings" class="sidebar-link">
+                    <i class="fas fa-cog mr-3"></i>
+                    Settings
+                </a>
+            </nav>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- Header -->
+            <header class="bg-white shadow-sm border-b">
+                <div class="flex justify-between items-center px-6 py-4">
+                    <h2 class="text-2xl font-semibold text-gray-800">Chatbot Analytics</h2>
+                    
+                    <div class="flex items-center space-x-4">
+                        <div class="flex space-x-2">
+                            <select class="form-input text-sm">
+                                <option>Last 7 days</option>
+                                <option>Last 30 days</option>
+                                <option>Last 3 months</option>
+                            </select>
+                            <button class="btn-primary text-sm">
+                                <i class="fas fa-download mr-2"></i>Export CSV
+                            </button>
+                        </div>
+                        
+                        <div class="relative">
+                            <button onclick="toggleProfileMenu()" class="flex items-center space-x-2 bg-gray-100 rounded-full px-3 py-2 hover:bg-gray-200">
+                                <div class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-user text-white text-sm"></i>
+                                </div>
+                                <span class="text-gray-700"><%= user.name %></span>
+                                <i class="fas fa-chevron-down text-gray-500"></i>
+                            </button>
+                            
+                            <div id="profileMenu" class="hidden absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg z-50">
+                                <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">
+                                    <i class="fas fa-user mr-2"></i>My Profile
+                                </a>
+                                <a href="/logout" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">
+                                    <i class="fas fa-sign-out-alt mr-2"></i>Sign Out
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Page Content -->
+            <main class="flex-1 overflow-y-auto p-6">
+                <!-- Key Metrics -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="card">
+                        <div class="flex items-center">
+                            <div class="bg-blue-100 p-3 rounded-full mr-4">
+                                <i class="fas fa-comments text-blue-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-gray-600 text-sm">Total Chats</p>
+                                <p class="text-2xl font-bold text-gray-800"><%= analytics.totalChats %></p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="flex items-center">
+                            <div class="bg-green-100 p-3 rounded-full mr-4">
+                                <i class="fas fa-check-circle text-green-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-gray-600 text-sm">Containment Rate</p>
+                                <p class="text-2xl font-bold text-gray-800"><%= analytics.containmentRate %>%</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="flex items-center">
+                            <div class="bg-purple-100 p-3 rounded-full mr-4">
+                                <i class="fas fa-clock text-purple-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-gray-600 text-sm">Avg Response Time</p>
+                                <p class="text-2xl font-bold text-gray-800"><%= analytics.avgResponseTime %></p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="flex items-center">
+                            <div class="bg-yellow-100 p-3 rounded-full mr-4">
+                                <i class="fas fa-star text-yellow-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-gray-600 text-sm">Satisfaction</p>
+                                <p class="text-2xl font-bold text-gray-800"><%= analytics.satisfaction %>/5</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                    <div class="card">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">Chat Volume Over Time</h3>
+                        <canvas id="chatVolumeChart" width="400" height="200"></canvas>
+                    </div>
+                    
+                    <div class="card">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">Top Intents</h3>
+                        <canvas id="intentsChart" width="400" height="200"></canvas>
+                    </div>
+                </div>
+
+                <!-- Top Intents Table -->
+                <div class="card">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">Intent Breakdown</h3>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full table-auto">
+                            <thead>
+                                <tr class="bg-gray-50">
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Intent</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Count</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Success Rate</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Avg Resolution Time</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                <% analytics.topIntents.forEach(intent => { %>
+                                    <tr>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                                            <%= intent.intent %>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                            <%= intent.count %>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                            <span class="px-2 py-1 text-xs bg-green-100 text-green-800 rounded-full">
+                                                <%= Math.floor(Math.random() * 20) + 75 %>%
+                                            </span>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                            <%= (Math.random() * 3 + 1).toFixed(1) %> min
+                                        </td>
+                                    </tr>
+                                <% }); %>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    
+    <script>
+        function toggleProfileMenu() {
+            const menu = document.getElementById('profileMenu');
+            menu.classList.toggle('hidden');
+        }
+        
+        // Chat Volume Chart
+        const chatVolumeCtx = document.getElementById('chatVolumeChart').getContext('2d');
+        new Chart(chatVolumeCtx, {
+            type: 'line',
+            data: {
+                labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                datasets: [{
+                    label: 'Chat Volume',
+                    data: [12, 19, 15, 25, 22, 18, 20],
+                    borderColor: 'rgb(59, 130, 246)',
+                    backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                    tension: 0.1
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+
+        // Intents Chart
+        const intentsCtx = document.getElementById('intentsChart').getContext('2d');
+        new Chart(intentsCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Flight Status', 'Baggage', 'Refunds', 'Rebooking', 'Other'],
+                datasets: [{
+                    data: [45, 32, 28, 25, 26],
+                    backgroundColor: [
+                        'rgb(59, 130, 246)',
+                        'rgb(16, 185, 129)',
+                        'rgb(245, 158, 11)',
+                        'rgb(239, 68, 68)',
+                        'rgb(139, 92, 246)'
+                    ]
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }
+        });
+        
+        // Close profile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const menu = document.getElementById('profileMenu');
+            const button = event.target.closest('button');
+            if (!button || !button.onclick) {
+                menu.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>

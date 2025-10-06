@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Support - AeroAssist</title>
+    <link href="/css/output.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <div class="bg-blue-600 rounded-full p-2 mr-3">
+                            <i class="fas fa-plane text-white"></i>
+                        </div>
+                        <div>
+                            <h1 class="text-xl font-bold text-gray-800">AeroAssist</h1>
+                            <p class="text-xs text-gray-600">AI-Powered Support</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="/passenger/home" class="nav-link">
+                        <i class="fas fa-home mr-2"></i>Home
+                    </a>
+                    <a href="/passenger/flight-status" class="nav-link">
+                        <i class="fas fa-plane mr-2"></i>Flight Status
+                    </a>
+                    <a href="/passenger/manage-booking" class="nav-link">
+                        <i class="fas fa-ticket-alt mr-2"></i>Manage Booking
+                    </a>
+                    <a href="/passenger/rebooking-refunds" class="nav-link">
+                        <i class="fas fa-exchange-alt mr-2"></i>Rebooking & Refunds
+                    </a>
+                    <a href="/passenger/baggage-help" class="nav-link">
+                        <i class="fas fa-suitcase mr-2"></i>Baggage Help
+                    </a>
+                    <a href="/passenger/travel-policies" class="nav-link">
+                        <i class="fas fa-book mr-2"></i>Travel Policies
+                    </a>
+                    <a href="/passenger/contact-support" class="nav-link active">
+                        <i class="fas fa-headset mr-2"></i>Contact Support
+                    </a>
+                </div>
+                
+                <div class="flex items-center">
+                    <div class="relative">
+                        <button onclick="toggleProfileMenu()" class="flex items-center space-x-2 bg-gray-100 rounded-full px-3 py-2 hover:bg-gray-200">
+                            <div class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
+                                <i class="fas fa-user text-white text-sm"></i>
+                            </div>
+                            <span class="text-gray-700"><%= user.name %></span>
+                            <i class="fas fa-chevron-down text-gray-500"></i>
+                        </button>
+                        
+                        <div id="profileMenu" class="hidden absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg z-50">
+                            <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">
+                                <i class="fas fa-user mr-2"></i>My Profile
+                            </a>
+                            <a href="/logout" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">
+                                <i class="fas fa-sign-out-alt mr-2"></i>Sign Out
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 py-8">
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold text-gray-800 mb-2">Contact Support</h1>
+            <p class="text-gray-600">Get help from our AI assistant or connect with our support team</p>
+        </div>
+
+        <!-- AI Assistant CTA -->
+        <div class="card mb-8 bg-gradient-to-r from-blue-50 to-blue-100 border-blue-200">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center">
+                    <div class="bg-blue-600 rounded-full p-4 mr-6">
+                        <i class="fas fa-robot text-white text-2xl"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold text-blue-800 mb-2">Chat with AeroAssist AI</h2>
+                        <p class="text-blue-700 mb-4">Get instant answers to your travel questions 24/7</p>
+                        <ul class="text-sm text-blue-600 space-y-1">
+                            <li>• Instant responses to common questions</li>
+                            <li>• Available in multiple languages</li>
+                            <li>• No wait time, available 24/7</li>
+                        </ul>
+                    </div>
+                </div>
+                <button onclick="toggleChatbot()" class="btn-primary text-lg px-8 py-4">
+                    <i class="fas fa-comments mr-2"></i>Start Chat
+                </button>
+            </div>
+        </div>
+
+        <!-- Contact Methods -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+            <div class="card text-center">
+                <div class="bg-green-100 p-4 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-phone text-green-600 text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-800 mb-2">Phone Support</h3>
+                <p class="text-gray-600 mb-4">Speak directly with our support team</p>
+                <div class="space-y-2 text-sm">
+                    <p class="font-medium">General Support: <span class="text-blue-600">1-800-AERO-HELP</span></p>
+                    <p class="font-medium">International: <span class="text-blue-600">+1-555-123-4567</span></p>
+                    <p class="text-gray-500">Available 24/7</p>
+                </div>
+            </div>
+            
+            <div class="card text-center">
+                <div class="bg-blue-100 p-4 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-envelope text-blue-600 text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-800 mb-2">Email Support</h3>
+                <p class="text-gray-600 mb-4">Send us your questions via email</p>
+                <div class="space-y-2 text-sm">
+                    <p class="font-medium">General: <span class="text-blue-600">support@aeroassist.com</span></p>
+                    <p class="font-medium">Complaints: <span class="text-blue-600">complaints@aeroassist.com</span></p>
+                    <p class="text-gray-500">Response within 24 hours</p>
+                </div>
+            </div>
+            
+            <div class="card text-center">
+                <div class="bg-purple-100 p-4 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-comments text-purple-600 text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-800 mb-2">Live Chat</h3>
+                <p class="text-gray-600 mb-4">Chat with a human agent</p>
+                <div class="space-y-2 text-sm">
+                    <p class="font-medium">Available: <span class="text-green-600">Online Now</span></p>
+                    <p class="text-gray-500">Mon-Sun: 6:00 AM - 11:00 PM EST</p>
+                    <button onclick="startLiveChat()" class="btn-primary text-sm mt-2">Start Live Chat</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Support Hours -->
+        <div class="card mb-8">
+            <h3 class="text-lg font-semibold text-gray-800 mb-4">Support Hours</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <h4 class="font-medium text-gray-700 mb-3">Customer Service</h4>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex justify-between">
+                            <span>Monday - Friday</span>
+                            <span class="font-medium">24/7</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Saturday - Sunday</span>
+                            <span class="font-medium">24/7</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Holidays</span>
+                            <span class="font-medium">24/7</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-medium text-gray-700 mb-3">Specialized Support</h4>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex justify-between">
+                            <span>Baggage Services</span>
+                            <span class="font-medium">6:00 AM - 11:00 PM EST</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Special Assistance</span>
+                            <span class="font-medium">8:00 AM - 8:00 PM EST</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Group Bookings</span>
+                            <span class="font-medium">9:00 AM - 6:00 PM EST</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Emergency Contacts -->
+        <div class="card mb-8 bg-red-50 border-red-200">
+            <div class="flex items-center mb-4">
+                <i class="fas fa-exclamation-triangle text-red-600 text-xl mr-3"></i>
+                <h3 class="text-lg font-semibold text-red-800">Emergency Contacts</h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <p class="font-medium text-red-700">Flight Emergencies</p>
+                    <p class="text-red-600">1-800-EMERGENCY</p>
+                    <p class="text-sm text-red-500">Available 24/7 for urgent flight-related issues</p>
+                </div>
+                <div>
+                    <p class="font-medium text-red-700">Medical Emergencies</p>
+                    <p class="text-red-600">Contact local emergency services (911)</p>
+                    <p class="text-sm text-red-500">For medical emergencies during travel</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <div class="card mb-8">
+            <h3 class="text-lg font-semibold text-gray-800 mb-4">Frequently Asked Questions</h3>
+            <div class="space-y-4">
+                <div class="border-b border-gray-200 pb-4">
+                    <button onclick="toggleFAQ('faq1')" class="flex justify-between items-center w-full text-left">
+                        <span class="font-medium text-gray-800">How can I change my flight booking?</span>
+                        <i class="fas fa-chevron-down text-gray-500"></i>
+                    </button>
+                    <div id="faq1" class="hidden mt-2 text-gray-600 text-sm">
+                        You can change your flight booking through our website, mobile app, or by contacting our support team. Change fees may apply depending on your ticket type and the timing of the change.
+                    </div>
+                </div>
+                
+                <div class="border-b border-gray-200 pb-4">
+                    <button onclick="toggleFAQ('faq2')" class="flex justify-between items-center w-full text-left">
+                        <span class="font-medium text-gray-800">What should I do if my flight is cancelled?</span>
+                        <i class="fas fa-chevron-down text-gray-500"></i>
+                    </button>
+                    <div id="faq2" class="hidden mt-2 text-gray-600 text-sm">
+                        If your flight is cancelled, you're entitled to a full refund or rebooking on the next available flight at no extra cost. We'll also provide accommodation and meals if necessary.
+                    </div>
+                </div>
+                
+                <div class="border-b border-gray-200 pb-4">
+                    <button onclick="toggleFAQ('faq3')" class="flex justify-between items-center w-full text-left">
+                        <span class="font-medium text-gray-800">How do I report lost or damaged baggage?</span>
+                        <i class="fas fa-chevron-down text-gray-500"></i>
+                    </button>
+                    <div id="faq3" class="hidden mt-2 text-gray-600 text-sm">
+                        Report lost or damaged baggage immediately at the airport baggage service office or through our website. You'll need your baggage claim ticket and boarding pass.
+                    </div>
+                </div>
+                
+                <div class="pb-4">
+                    <button onclick="toggleFAQ('faq4')" class="flex justify-between items-center w-full text-left">
+                        <span class="font-medium text-gray-800">Can I get a refund for my ticket?</span>
+                        <i class="fas fa-chevron-down text-gray-500"></i>
+                    </button>
+                    <div id="faq4" class="hidden mt-2 text-gray-600 text-sm">
+                        Refund eligibility depends on your ticket type. Refundable tickets can be cancelled for a full refund minus any applicable fees. Non-refundable tickets may only be eligible for tax refunds.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feedback Section -->
+        <div class="card">
+            <h3 class="text-lg font-semibold text-gray-800 mb-4">Share Your Feedback</h3>
+            <p class="text-gray-600 mb-4">Help us improve our service by sharing your experience</p>
+            <form id="feedbackForm" class="space-y-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-gray-700 text-sm font-bold mb-2">Name</label>
+                        <input type="text" name="name" class="form-input" required>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 text-sm font-bold mb-2">Email</label>
+                        <input type="email" name="email" class="form-input" required>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Category</label>
+                    <select name="category" class="form-input" required>
+                        <option value="">Select category</option>
+                        <option value="compliment">Compliment</option>
+                        <option value="suggestion">Suggestion</option>
+                        <option value="complaint">Complaint</option>
+                        <option value="general">General Feedback</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Message</label>
+                    <textarea name="message" rows="4" class="form-input" placeholder="Share your feedback..." required></textarea>
+                </div>
+                <div class="flex justify-end">
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-paper-plane mr-2"></i>Send Feedback
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Chatbot Widget -->
+    <div class="chatbot-widget">
+        <button onclick="toggleChatbot()" class="chatbot-button">
+            <i class="fas fa-comments text-xl"></i>
+        </button>
+    </div>
+
+    <!-- Chatbot Modal -->
+    <div id="chatbotModal" class="hidden fixed inset-0 bg-gray-600 bg-opacity-50 z-50 flex items-end justify-end p-4">
+        <div class="bg-white rounded-lg shadow-xl w-96 h-96 flex flex-col">
+            <div class="bg-blue-600 text-white p-4 rounded-t-lg flex justify-between items-center">
+                <div class="flex items-center">
+                    <i class="fas fa-robot mr-2"></i>
+                    <span class="font-semibold">AeroAssist AI</span>
+                </div>
+                <button onclick="toggleChatbot()" class="text-white hover:text-gray-200">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div id="chatMessages" class="flex-1 p-4 overflow-y-auto bg-gray-50">
+                <div class="mb-4">
+                    <div class="bg-blue-100 p-3 rounded-lg max-w-xs">
+                        <p class="text-sm">Hello! I'm here to help you with any questions or concerns. How can I assist you today?</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="p-4 border-t">
+                <div class="flex space-x-2">
+                    <input type="text" id="chatInput" placeholder="How can I help you?" class="flex-1 form-input text-sm">
+                    <button onclick="sendMessage()" class="btn-primary text-sm">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+                <div class="flex flex-wrap gap-2 mt-2">
+                    <button onclick="quickMessage('I need help with my booking')" class="text-xs bg-gray-200 hover:bg-gray-300 px-2 py-1 rounded">Booking Help</button>
+                    <button onclick="quickMessage('Flight information')" class="text-xs bg-gray-200 hover:bg-gray-300 px-2 py-1 rounded">Flight Info</button>
+                    <button onclick="quickMessage('Speak to human agent')" class="text-xs bg-gray-200 hover:bg-gray-300 px-2 py-1 rounded">Human Agent</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .nav-link {
+            @apply text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition duration-200;
+        }
+        .nav-link.active {
+            @apply text-blue-600 bg-blue-50;
+        }
+    </style>
+
+    <script>
+        function toggleProfileMenu() {
+            const menu = document.getElementById('profileMenu');
+            menu.classList.toggle('hidden');
+        }
+        
+        function toggleChatbot() {
+            const modal = document.getElementById('chatbotModal');
+            modal.classList.toggle('hidden');
+        }
+        
+        function quickMessage(message) {
+            document.getElementById('chatInput').value = message;
+            sendMessage();
+        }
+        
+        function startLiveChat() {
+            alert('Connecting you to a live agent... Please wait.');
+        }
+        
+        function toggleFAQ(faqId) {
+            const faq = document.getElementById(faqId);
+            const icon = event.target.querySelector('i') || event.target.parentElement.querySelector('i');
+            
+            faq.classList.toggle('hidden');
+            icon.classList.toggle('fa-chevron-down');
+            icon.classList.toggle('fa-chevron-up');
+        }
+        
+        document.getElementById('feedbackForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your feedback! We appreciate your input and will review it carefully.');
+            e.target.reset();
+        });
+        
+        async function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            if (!message) return;
+            
+            const messagesContainer = document.getElementById('chatMessages');
+            
+            // Add user message
+            messagesContainer.innerHTML += `
+                <div class="mb-4 flex justify-end">
+                    <div class="bg-blue-600 text-white p-3 rounded-lg max-w-xs">
+                        <p class="text-sm">${message}</p>
+                    </div>
+                </div>
+            `;
+            
+            input.value = '';
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            
+            // Show typing indicator
+            messagesContainer.innerHTML += `
+                <div id="typing" class="mb-4">
+                    <div class="bg-gray-200 p-3 rounded-lg max-w-xs">
+                        <p class="text-sm text-gray-600">AeroAssist is typing...</p>
+                    </div>
+                </div>
+            `;
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            
+            try {
+                const response = await fetch('/api/chatbot', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message })
+                });
+                
+                const data = await response.json();
+                
+                // Remove typing indicator
+                document.getElementById('typing').remove();
+                
+                // Add bot response
+                messagesContainer.innerHTML += `
+                    <div class="mb-4">
+                        <div class="bg-blue-100 p-3 rounded-lg max-w-xs">
+                            <p class="text-sm">${data.response}</p>
+                        </div>
+                    </div>
+                `;
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                
+            } catch (error) {
+                document.getElementById('typing').remove();
+                messagesContainer.innerHTML += `
+                    <div class="mb-4">
+                        <div class="bg-red-100 p-3 rounded-lg max-w-xs">
+                            <p class="text-sm text-red-600">Sorry, I'm having trouble connecting. Please try again.</p>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+        
+        // Send message on Enter key
+        document.getElementById('chatInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+        
+        // Close menus when clicking outside
+        document.addEventListener('click', function(event) {
+            const profileMenu = document.getElementById('profileMenu');
+            
+            if (!event.target.closest('button')) {
+                profileMenu.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
